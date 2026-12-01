@@ -1,22 +1,19 @@
 
 """
 GLOBAL FINDS HUB AI
-Initial Multilingual AI Prototype
+Integrated Multilingual AI Prototype
+Version: 0.2.0
 """
+
+from language_engine import LanguageEngine
+
 
 class GlobalFindsAI:
 
     def __init__(self):
         self.name = "Global Finds Hub AI"
-        self.version = "0.1.0"
-        self.supported_languages = [
-            "English",
-            "Sesotho",
-            "French",
-            "Spanish",
-            "Portuguese",
-            "Chinese"
-        ]
+        self.version = "0.2.0"
+        self.language_engine = LanguageEngine()
 
     def welcome(self):
         return (
@@ -25,18 +22,21 @@ class GlobalFindsAI:
         )
 
     def respond(self, message):
-        message = message.strip()
-
-        if not message:
+        if not message.strip():
             return "Please enter a message."
 
+        analysis = self.language_engine.process(message)
+
         return (
-            "Global Finds Hub AI received your message: "
-            + message
+            f"Message received: {analysis['original_text']}\n"
+            f"Detected language: {analysis['language_name']}\n"
+            f"Language code: {analysis['detected_language']}\n"
+            "Status: Successfully processed"
         )
 
 
 if __name__ == "__main__":
+
     ai = GlobalFindsAI()
 
     print(ai.welcome())
@@ -49,4 +49,5 @@ if __name__ == "__main__":
             print("Thank you for using Global Finds Hub AI.")
             break
 
-        print("AI:", ai.respond(user_input))
+        print("\nAI:", ai.respond(user_input))
+
